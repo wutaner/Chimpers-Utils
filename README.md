@@ -1,131 +1,155 @@
 # Chimpers Utils
 
-This is an unofficial Chimpers resource and tool library. It includes the original 5,555 Chimpers PNG images, pixel data for each image, and more.
+**Chimpers Utils** is a non-official community-maintained repository of Chimpers resources and tools.
 
-## Chimpers Resources
+This project systematically organizes and reprocesses official Chimpers images, providing well-structured and reusable data assets and utilities for research, analysis, creative remixing, and algorithmic or on-chain related experiments.
 
-### 1. Original Images (5555 PNG)
-- Resources located at: `data/images/Chimpers_images.zip` (extract to `data/images/Chimpers_images/`)
-- Image names: `1.png, 2.png, 3.png, ... 5555.png`
-- Original size: 1080×1080 pixels
-- Images downloaded from https://chimp.lon1.cdn.digitaloceanspaces.com/assets/chimpers/pfp-pixel/
-- Obtained using `fetch_chimpers.py` from the official website
+> This is a community-created project and is not affiliated with or endorsed by the official Chimpers team.
 
-### 2. Restored Images (48×48 PNG)
-- Resources located at: `data/images/Chimpers_images_48x48/` or `data/images/Chimpers_images_48x48.zip`
-- Image names: `1.png, 2.png, 3.png, ... 5555.png`
-- Restored size: 48×48 pixels
-- Restored using `restore_chimpers.py` with edge-locked grid restoration algorithm (highest accuracy)
+---
 
-### 3. Pixel Data
-- Resources located at: `data/pixels_data/Chimpers_pixels_data/` or `data/pixels_data/Chimpers_pixels_data.zip`
-- Available in both CSV and TXT formats
-- There are 5,555 rows total, each row corresponding to one image's pixel values (48×48 = 2,304 pixels)
-- Each pixel value is a hexadecimal RGBA color code in the format `RRGGBBAA`
-- Pixel data extracted using `get_pixels.py` from the 48×48 PNG images
+## How to Use (Recommended)
 
-### 4. Excel Tools
-- Excel file: `excel/ExcelChimpers.xlsm`
-- VBA macro: `src/draw_nft.bas`
-- Allows viewing Chimpers images directly in Excel with a 48×48 pixel grid
+If you only want to download and use the datasets, please go directly to the **GitHub Releases** page:
 
+https://github.com/wutaner/Chimpers-Utils/releases
 
-## Usage
+All complete datasets are packaged as ZIP files and published with each release. **No scripts need to be run manually.**
 
-### 1. Downloading Images from the Official Site:
+---
 
-```bash
-python src/fetch_chimpers.py
-```
+## Resources Included in Releases
 
-- Downloads all Chimpers images (5555 total) into the `data/images/Chimpers_images/` directory
-- Displays a progress bar during download
-- Any failed downloads will automatically retry once
-- Image download URL: https://chimp.lon1.cdn.digitaloceanspaces.com/assets/chimpers/pfp-pixel/{id}.png
+### 1. Official Chimpers PNG Images
 
-### 2. Restoring Images to 48×48:
+Resource file:
+- chimpers_official_png_1080_2209.zip
 
-```bash
-python src/restore_chimpers.py
-```
+Description:
+- A total of **5,555** official Chimpers PNG images
+- Each image is originally provided in **either 1080×1080 or 2209×2209 resolution**
+- File naming: `1.png` through `5555.png`
+- Image source:
+  https://chimp.lon1.cdn.digitaloceanspaces.com/assets/chimpers/pfp-pixel/
 
-- Restores all Chimpers images from 1080×1080 to 48×48 using edge-locked grid restoration algorithm
-- Input: `data/images/Chimpers_images/`
-- Output: `data/images/Chimpers_images_48x48/`
-- Uses multi-process parallel processing for faster performance
-- Algorithm: Two-stage precise search (0.001 pixel accuracy) with 2×2 region mode sampling
+---
 
-### 3. Extracting Pixel Data:
+### 2. Canonical 48×48 Pixel Reconstructions (Core Assets)
 
-```bash
-python src/get_pixels.py data/images/Chimpers_images_48x48 data/pixels_data/Chimpers_pixels_data Chimpers_pixels_data
-```
+Resource files:
+- chimpers_48x48_canonical_reconstruction.zip
+- chimpers_48x48_canonical_reconstruction_transparent.zip
 
-- Processes all images in the specified directory
-- Generates both CSV and TXT formats in one step
-- CSV format: `Chimpers_pixels_data.csv` (with file_id column)
-- TXT format: `Chimpers_pixels_data.txt` (compact format, one line per image)
-- Displays progress and statistics
+Description:
+- True 48×48 pixel images reconstructed from the official PNGs
+- Pixels are strictly aligned to the grid, with no interpolation or smoothing
+- Both opaque and transparent-background variants are provided
+- These images serve as the **single canonical source** for all derived images and pixel datasets
 
-**Usage:**
-```bash
-# With parameters (recommended)
-python src/get_pixels.py <image_dir> <output_dir> <output_name>
+---
 
-# Examples:
-python src/get_pixels.py data/images/Chimpers_images_48x48 data/pixels_data/Chimpers_pixels_data Chimpers_pixels_data
-python src/get_pixels.py  # Uses default: images directory, current directory output
-```
+### 3. Integer-Scaled High-Resolution Images (Pixel-Perfect)
 
-### 4. Excel Tools:
+Resource files:
+- chimpers_1920_integer_scaled.zip
+- chimpers_1920_integer_scaled_transparent.zip
+- chimpers_3840_integer_scaled.zip
+- chimpers_3840_integer_scaled_transparent.zip
 
-- Open `excel/ExcelChimpers.xlsm` in Microsoft Excel
-- Ensure macros are enabled
-- Import pixel data from `Chimpers_pixels_data.txt` into the "Data" worksheet (column 2)
-- Use named ranges: `CHIMPER_NUMBER` and `CHIMPER_START_NUM`
-- The VBA macro will draw the Chimpers image in a 48×48 cell grid
+Description:
+- Generated from the 48×48 canonical pixel sources using nearest-neighbor integer scaling
+- No smoothing or resampling is applied
+- Pixel boundaries remain crisp and exact
+- Suitable for creative remixing, design work, presentation, and video assets
 
-## Requirements
+---
 
-### Python Dependencies
-- Python 3.6+
-- requests
+### 4. 48×48 RGBA Pixel Dataset
+
+Resource file:
+- chimpers_pixels_48x48_rgba.zip
+
+Contents:
+- Provided in both CSV and TXT formats
+- **5,555 rows**, one row per Chimpers
+- Each row contains **48×48 = 2,304 pixels**
+- Each pixel is encoded as a hexadecimal RGBA value (`RRGGBBAA`)
+- Pixel order is row-major: left to right, top to bottom
+
+This dataset is suitable for:
+- Data analysis
+- Tool or script development
+- Generative art experiments
+- On-chain or algorithmic research
+
+---
+
+### 5. ExcelChimpers (Experimental Tool)
+
+Resource file:
+- excelchimpers_toolkit.zip
+
+Description:
+- Uses Excel cells as a 48×48 pixel grid
+- Renders Chimpers images directly inside Microsoft Excel
+- Includes VBA macros
+- Performs no network access and makes no external calls
+
+---
+
+## examples Directory
+
+The `examples` directory in this repository is provided **for structural and derivation illustration only** and is not a complete dataset.
+
+It contains a small number of representative samples demonstrating the following pipeline:
+
+Official PNG → 48×48 canonical pixel source → 1920 / 3840 scaled images
+
+For full datasets, please refer to the ZIP files provided in the Releases.
+
+---
+
+## src Directory (For Maintenance and Research Only)
+
+The `src` directory contains scripts used to build and process the datasets, including:
+- fetch_chimpers.py: download official PNG images
+- restore_chimpers.py: generate 48×48 canonical pixel sources
+- remove_bg.py: generate transparent-background variants
+- build_scale.py: generate 1920 / 3840 scaled images
+- get_pixels.py: export RGBA pixel data
+- build_dist_archives.py: build ZIP archives for Releases
+- build_examples.py: generate example directories
+
+Most users do **not** need to run these scripts.
+
+---
+
+## Requirements (Only if Running Scripts)
+
+- Python 3.8 or later
+- Pillow
 - numpy
 - pandas
-- Pillow
+- requests
 - tqdm
 
-### Other Requirements
-- Sufficient disk space (approximately 500MB-1GB needed for image storage)
-- Stable internet connection
-
-## Installation
-
-1. Clone the repository:
-
-```bash
-git clone https://github.com/yourusername/chimpers-utils.git
-cd chimpers-utils
-```
-
-2. Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
+---
 
 ## Notes
 
-- Downloading 5555 images may take some time, please keep your network connection stable
-- Opening `Chimpers_pixels_data.csv` may require substantial memory (approximately 110MB)
-- The restoration algorithm uses the highest accuracy edge-locked grid method (tested and verified)
-- Processing 5555 images with `restore_chimpers.py` takes approximately 1.5-2 minutes with multi-process parallel processing
-- The `get_pixels.py` script combines both extraction and formatting in one step for convenience
+- The datasets are relatively large; please ensure sufficient disk space
+- Opening large CSV files may require substantial memory
+- The automatically generated **Source code (zip)** on GitHub contains source files only and does not include the datasets
+
+---
 
 ## License
 
 MIT License
 
-## Contributions
+---
 
-Issues and Pull Requests are welcome!
+## Contributing
+
+Issues and Pull Requests are welcome. If you have ideas for new tools, analyses, or creative applications, feel free to share them.
+
