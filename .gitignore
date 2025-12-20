@@ -22,6 +22,10 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+dist/
+_sources/
+out*/
+*.zip
 
 # IDE
 .vscode/
@@ -48,4 +52,9 @@ data/pixels_data/Chimpers_pixels_data/*.txt
 # Test outputs
 data/test/out*/
 data/test/out_*/
+
+
+
+
+
 
