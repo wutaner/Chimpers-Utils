@@ -11,12 +11,10 @@ DIST_DIR = BASE_DIR / "dist"
 DATASETS = {
     "official_png": "chimpers_official_png_1080_2209",
 
-    "canonical_48": "chimpers_48x48_canonical_reconstruction",
-    "canonical_48_bg0": "chimpers_48x48_canonical_reconstruction_transparent",
-    "scaled_1920": "chimpers_1920_integer_scaled",
-    "scaled_1920_bg0": "chimpers_1920_integer_scaled_transparent",
-    "scaled_3840": "chimpers_3840_integer_scaled",
-    "scaled_3840_bg0": "chimpers_3840_integer_scaled_transparent",
+    "canonical_47": "chimpers_47x47_canonical_reconstruction",
+    "canonical_47_bg0": "chimpers_47x47_canonical_reconstruction_transparent",
+    "scaled_3995": "chimpers_3995_integer_scaled",
+    "scaled_3995_bg0": "chimpers_3995_integer_scaled_transparent",
 }
 
 def build_dataset(src_dir: Path, dataset_name: str):

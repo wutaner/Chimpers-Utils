@@ -16,12 +16,10 @@ OFFICIAL_DIR = SRC_IMAGES / "official_png"
 
 # 来源目录 -> examples 里的目标文件名
 MAP = [
-    ("canonical_48", "48x48.png"),
-    ("canonical_48_bg0", "48x48_transparent.png"),
-    ("scaled_1920", "1920.png"),
-    ("scaled_1920_bg0", "1920_transparent.png"),
-    ("scaled_3840", "3840.png"),
-    ("scaled_3840_bg0", "3840_transparent.png"),
+    ("canonical_47", "47x47.png"),
+    ("canonical_47_bg0", "47x47_transparent.png"),
+    ("scaled_3995", "3995.png"),
+    ("scaled_3995_bg0", "3995_transparent.png"),
 ]
 
 def token_filename(token_id: int) -> str:

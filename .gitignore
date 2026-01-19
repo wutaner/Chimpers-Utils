@@ -7,6 +7,7 @@ __pycache__/
 env/
 venv/
 ENV/
+data/
 build/
 develop-eggs/
 dist/
@@ -34,16 +35,6 @@ out*/
 *.swo
 *~
 .DS_Store
-
-# Data files (large files, can be downloaded)
-data/images/Chimpers_images/
-data/images/Chimpers_images_48x48/
-data/pixels_data/Chimpers_pixels_data/*.csv
-data/pixels_data/Chimpers_pixels_data/*.txt
-
-# Keep zip files
-!data/images/*.zip
-!data/pixels_data/*.zip
 
 # Excel temp files
 ~$*.xlsm

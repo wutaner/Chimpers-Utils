@@ -4,7 +4,7 @@ This directory contains a small set of representative Chimpers examples
 to illustrate the asset structure and derivation pipeline.
 
 Each example folder corresponds to a single Chimpers token
-and includes multiple derived formats (48×48, 1920, 3840, and transparent variants).
+and includes multiple derived formats (47×47, 3995, and transparent variants).
 
 These files are provided for reference only.
 The full datasets (5,555 images per size) are available via GitHub Releases.

@@ -8,15 +8,15 @@ Sub RGBA()
     ' 从Chimpers工作表获取像素数据
     ImageRGBA = Worksheets("Data").Cells([NFT_NUMBER]-[NFT_START_NUM]+1, 2)
     
-    ' 清除48x48网格的所有颜色
-    Range(Cells(1, 1), Cells(48, 48)).Interior.Pattern = xlNone
+    ' 清除47x47网格的所有颜色
+    Range(Cells(1, 1), Cells(47, 47)).Interior.Pattern = xlNone
     
-    ' 遍历48x48的像素网格
-    For i = 1 To 48
-        For j = 1 To 48
+    ' 遍历47x47的像素网格
+    For i = 1 To 47
+        For j = 1 To 47
             ' 获取每个像素的8位16进制颜色值
-            ' 48x48网格，每行48个像素，每个像素8个字符
-            s = Mid(ImageRGBA, (i - 1) * 48 * 8 + (j - 1) * 8 + 1, 8)
+            ' 47x47网格，每行47个像素，每个像素8个字符
+            s = Mid(ImageRGBA, (i - 1) * 47 * 8 + (j - 1) * 8 + 1, 8)
             
             ' 提取透明度值（最后2位）
             A = Val("&H" & (Mid(s, 7, 2)))
